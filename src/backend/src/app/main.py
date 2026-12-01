@@ -1,4 +1,4 @@
-from app.api.routes import auth, care, hospitalizations, patients
+from app.api.routes import auth, care, hospitalizations, patients, test
 from fastapi import Depends, FastAPI, Request
 from app.deps import get_current_user
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,6 +20,7 @@ app.add_middleware(
 app.include_router(patients.router, dependencies=[Depends(get_current_user)])
 app.include_router(hospitalizations.router, dependencies=[Depends(get_current_user)])
 app.include_router(care.router, dependencies=[Depends(get_current_user)])
+app.include_router(test.router, dependencies=[Depends(get_current_user)])
 
 app.include_router(auth.router)
 
