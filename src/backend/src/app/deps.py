@@ -18,8 +18,25 @@ from app.db import get_db
 from app.services.care_management_service import CareManagementService
 from app.services.hospitalization_management_service import HospitalizationManagementService
 from app.services.patient_management_service import PatientManagementService
+from app.services.vital_signs_management import VitalSignsManagementService
+
+from app.services.test import TestManagementService
 
 DBSession = Annotated[Session, Depends(get_db)]
+
+def get_test_service(db: DBSession) -> TestManagementService:
+    return TestManagementService(db)
+
+TestManagementServiceDep = Annotated[
+        TestManagementService, Depends(get_test_service)
+]
+
+def get_vital_signs_service(db: DBSession) -> VitalSignsManagementService:
+    return VitalSignsManagementService(db)
+
+VitalSignsManagementServiceDep = Annotated[
+        VitalSignsManagementService, Depends(get_vital_signs_service)
+]
 
 
 def get_patient_service(db: DBSession) -> PatientManagementService:
