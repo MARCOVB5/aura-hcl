@@ -13,6 +13,7 @@ import PatientRecordView from './views/PatientRecordView.vue'
 import PatientsView from './views/PatientsView.vue'
 import StayCreatedView from './views/StayCreatedView.vue'
 import StayFormView from './views/StayFormView.vue'
+import GlobalMonitoring from './views/GlobalMonitoring.vue'
 import { getCurrentUser, listPatientHospitalizations } from './api.js'
 import { patientName } from './format.js'
 import { endSession, session, startSession } from './session.js'
@@ -91,6 +92,7 @@ const section = computed(() => {
   if (name === 'calendar') return 'calendar'
   if (name === 'stay-form') return origin === 'care' ? careSection(careOrigin) : page.value.section
   if (['admission', 'admission-patient-form', 'stay-created'].includes(name)) return 'admission'
+  if(name === 'globalMonitoring') return 'globalMonitoring'
   return 'patients'
 })
 const selectedPatientName = computed(() =>
@@ -236,9 +238,15 @@ function leaveCare(patient) {
       @logout="logout"
     />
     <main class="main">
+
+      <!-- General monitoring -->
+      <GlobalMonitoring
+        v-if="page.name === 'globalMonitoring'"
+      />
+
       <!-- Patients -->
       <PatientsView
-        v-if="page.name === 'patients'"
+        v-else-if="page.name === 'patients'"
         v-model:selected="selectedPatient"
         @create="go('patient-form')"
         @create-stay="openStayForm($event, { origin: 'list' })"

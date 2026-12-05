@@ -20,6 +20,7 @@ const showSelectedPatient = defineModel('showSelectedPatient', { type: Boolean, 
 
 const NAV_ITEMS = [
   { id: 'calendar', label: 'Calendrier', icon: 'calendar' },
+  { id: 'globalMonitoring', label: 'Global Monitoring', icon: 'calendar' },
   { id: 'patients', label: 'Patients', icon: 'circle-user' },
   { id: 'admission', label: 'Nouvelle Admission', icon: 'plus' },
 ]
